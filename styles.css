@@ -8,8 +8,38 @@
   --tinta-suave: #6f6759; /* texto secundario */
   --marcador: #ffd84d; /* el subrayador amarillo: nuestro acento */
   --papel-marcador: #fff1b8; /* marcador muy diluido, para pastillas */
+  --texto-marcador: #4f3f00; /* texto sobre la pastilla de marcador */
   --boligrafo: #2b5bd7; /* azul bolígrafo: acciones y foco */
   --boligrafo-oscuro: #1f47ad;
+  --texto-boton: #fff; /* texto sobre el botón de bolígrafo */
+  --campo: #fff; /* fondo de los campos del formulario */
+  --cuadricula: rgba(38, 34, 29, 0.05); /* líneas del papel */
+  --fondo-suave: #eef2ff; /* hover de los botones de bolígrafo */
+  --fondo-borrar: #fff0ee; /* hover del botón de borrar */
+  --rojo: #a33a32; /* borrar */
+  color-scheme: light;
+}
+
+/* Modo oscuro: el mismo cuaderno, de noche. Se activa con
+   <html data-tema="oscuro">; los colores se cambian solo aquí. */
+html[data-tema="oscuro"] {
+  --papel: #1a1813;
+  --hoja: #23201a;
+  --linea: #3b362c;
+  --tinta: #efe9dc;
+  --tinta-suave: #a89e8c;
+  --marcador: rgba(255, 216, 77, 0.32);
+  --papel-marcador: #3d3316;
+  --texto-marcador: #ffe9a8;
+  --boligrafo: #6f92ff;
+  --boligrafo-oscuro: #8aa6ff;
+  --texto-boton: #12141c;
+  --campo: #1b1914;
+  --cuadricula: rgba(239, 233, 220, 0.06);
+  --fondo-suave: #2b2a3a;
+  --fondo-borrar: #3a2523;
+  --rojo: #ff8f86;
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -24,8 +54,8 @@ body {
   background-color: var(--papel);
   /* Cuadrícula de cuaderno: líneas horizontales y verticales tenues */
   background-image:
-    linear-gradient(rgba(38, 34, 29, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(38, 34, 29, 0.05) 1px, transparent 1px);
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
   background-size: 22px 22px;
   color: var(--tinta);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -55,6 +85,25 @@ h2 {
   font-style: italic;
   font-size: 2rem;
   letter-spacing: -0.01em;
+}
+
+/* Botón del tema: discreto, como una anotación al margen del título */
+.boton-tema {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta-suave);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.boton-tema:hover {
+  background: transparent;
+  border-color: var(--tinta-suave);
+  color: var(--tinta);
 }
 
 /* ---------- Racha: la hoja principal ---------- */
@@ -183,7 +232,7 @@ input {
   padding: 12px;
   border: 1px solid var(--linea);
   border-radius: 6px;
-  background: #fff;
+  background: var(--campo);
   color: inherit;
   font: inherit;
 }
@@ -201,7 +250,7 @@ button {
   border: 0;
   border-radius: 6px;
   background: var(--boligrafo);
-  color: #fff;
+  color: var(--texto-boton);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -225,7 +274,7 @@ button:focus-visible {
 }
 
 .boton-secundario:hover {
-  background: #eef2ff;
+  background: var(--fondo-suave);
 }
 
 /* ---------- Mapa de calor: la constancia de tres meses ---------- */
@@ -288,6 +337,28 @@ button:focus-visible {
 
 .nivel-4 {
   background: #cf4307; /* máximo: el naranja más intenso de la paleta 🔥 */
+}
+
+/* De noche la rampa naranja se apaga para no deslumbrar, pero sigue siendo
+   el mismo orden de menos a más. */
+html[data-tema="oscuro"] .nivel-0 {
+  background: #2e2a23;
+}
+
+html[data-tema="oscuro"] .nivel-1 {
+  background: #4a3115;
+}
+
+html[data-tema="oscuro"] .nivel-2 {
+  background: #7a4a12;
+}
+
+html[data-tema="oscuro"] .nivel-3 {
+  background: #c2681a;
+}
+
+html[data-tema="oscuro"] .nivel-4 {
+  background: #f97a1f;
 }
 
 /* Leyenda al pie de la tarjeta: 5 muestras fijas, "menos" a "más" (RF-5.1) */
@@ -381,15 +452,15 @@ button:focus-visible {
 }
 
 .boton-accion:hover {
-  background: #eef2ff;
+  background: var(--fondo-suave);
 }
 
 .boton-accion.boton-borrar {
-  color: #a33a32;
+  color: var(--rojo);
 }
 
 .boton-accion.boton-borrar:hover {
-  background: #fff0ee;
+  background: var(--fondo-borrar);
 }
 
 /* La duración, como una anotación con marcador poco intenso */
@@ -398,7 +469,7 @@ button:focus-visible {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--papel-marcador);
-  color: #4f3f00;
+  color: var(--texto-marcador);
   font-size: 0.85rem;
   font-weight: 700;
   text-align: right;

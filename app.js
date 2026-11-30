@@ -1,6 +1,10 @@
 // Clave con la que guardamos las sesiones en localStorage.
 const CLAVE = "diarioDeEstudio.sesiones";
 
+// Clave del tema elegido ("claro" u "oscuro"). Debe coincidir con el <script>
+// de index.html, que aplica el tema antes de pintar.
+const CLAVE_TEMA = "diarioDeEstudio.tema";
+
 // Límite de sesión: 1440 min = 24 h. Una sesión no puede durar más que un día.
 const MAX_MINUTOS_SESION = 1440;
 
@@ -21,6 +25,7 @@ const mapaRejilla = document.getElementById("mapa-rejilla");
 const tituloFormulario = document.getElementById("titulo-formulario");
 const botonFormulario = document.getElementById("boton-formulario");
 const botonCancelar = document.getElementById("boton-cancelar");
+const botonTema = document.getElementById("boton-tema");
 
 // ---------------------------------------------------------------------------
 // Fechas (siempre en la hora local del usuario, nunca en UTC)
@@ -323,6 +328,38 @@ function borrarSesion(sesion) {
 }
 
 // ---------------------------------------------------------------------------
+// Tema claro / oscuro
+// ---------------------------------------------------------------------------
+
+// Si no hay preferencia guardada, seguimos la del sistema operativo.
+function temaDelSistema() {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+}
+
+function leerTemaGuardado() {
+  try {
+    const tema = localStorage.getItem(CLAVE_TEMA);
+    return tema === "claro" || tema === "oscuro" ? tema : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Pinta el tema y actualiza el botón. Solo guarda cuando lo pide el usuario.
+function aplicarTema(tema, guardar) {
+  document.documentElement.dataset.tema = tema;
+  const oscuro = tema === "oscuro";
+  botonTema.textContent = oscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
+
+  if (!guardar) return;
+  try {
+    localStorage.setItem(CLAVE_TEMA, tema);
+  } catch (error) {
+    console.warn("No se pudo guardar el tema.", error);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Estado y eventos
 // ---------------------------------------------------------------------------
 
@@ -331,6 +368,10 @@ let sesionEnEdicion = null;
 
 // La fecha del formulario empieza en hoy, pero se puede cambiar.
 campoFecha.value = fechaLocalISO();
+
+// El tema guardado manda; si no hay, el del sistema. El <script> de <head> ya
+// lo aplicó antes de pintar; aquí solo sincronizamos el botón.
+aplicarTema(leerTemaGuardado() || temaDelSistema(), false);
 
 mostrarRacha();
 mostrarMapa();
@@ -382,3 +423,8 @@ formulario.addEventListener("submit", (evento) => {
 });
 
 botonCancelar.addEventListener("click", cancelarEdicion);
+
+botonTema.addEventListener("click", () => {
+  const oscuro = document.documentElement.dataset.tema === "oscuro";
+  aplicarTema(oscuro ? "claro" : "oscuro", true);
+});
